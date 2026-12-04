@@ -19,6 +19,86 @@
         
     <h2>Newsfeed</h2>
 
+      <h3>[December 3rd, 2026] <a href="https://blog.cloudflare.com/project-quantum-leap/">Project Quantum Leap: Cloudflare will be fully post-quantum in 2027</a></h3>
+      <p><b>Cloudflare Blog</b> - <i>JP Aumasson, Mari Galicer, Sharon Goldberg, and John Graham-Cumming</i></p>
+      <p>Following <a href="https://x.com/eastdakota/status/2128329678633287903">this dramatic social media post by the CEO of Cloudflare, Matthew Price</a>, Cloudflare announces that they will accelerate their PQC migration deadline from 2029 to 2027.
+      This includes Merkle tree certificates in Q1 of 2027 (despite <a href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">draft-ietf-plants-merkle-tree-certs-09</a> not yet being finalized), and JWT and SSH in Q2.</p>
+
+
+      <h3>[December 2nd, 2026] <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems</a></h3>
+     <p><b>Press release</b> - <i>NSA Media Relations</i></p>
+     <p>Hinting that providers of frontier LLMs have "responsibly disclosed" security issues with in-use cryptographic systems, the NSA urges all NSS to accelerate their migraiton to PQC.
+     The press release and corresponding advisory, <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">Immediate Actions to Push Toward Post-Quantum</a>, emphasize:
+     <ol>
+         <li><b>Cryptographic inventories:</b> especially for non-CNSA algorithms (DSA, P-256, ECDH, ECDSA, EdDSA, and pairing-based crypto).</li>
+         <li><b>Migrate to TLS 1.3:</b> enable PQC settings wherever available and.  If needed, configure to strongest classical algorithms or hybrid according to IETF RFC 10024 specs.  Weaker elliptic curve and deprecated Diffie-Hellman must be removed.  CNSA 1.0 is allowed as fallback if TLS 1.3 is not yet uspported.</li>
+         <li><b>PQC CAs and roots of trust:</b> if an organization doesn't manage their own CA and CA only supports classical, ensure provider uses RSA 3K or P-384.</li>
+         <li><b>Certs, PKI, and code signing:</b> reissue certs, and re-sign software and firmware whenever possible.</li>
+         <li><b>Non-upgradable systems:</b> inventory, create a migration plan that prioritizes highest-use and impact systems.  Isolate where practical, and use live traffic detection for legacy crypto.</li>
+     </ol>
+
+
+      <h3>[December 2nd, 2026] <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Joint statement on transition to post-quantum cryptography</a></h3>
+      <p><b>Posted on Anthropic's Website</b> - <i>Jointly published by Amazon, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle</i>
+      <p>This is short, so I have copied the statement in its entirity from Anthropic's website:</p>
+      <blockquote>
+      "We strongly support the <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">guidance issued</a> by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. 
+      We are working to support organizations and governments in implementing this change across the internet."
+      </blockquote>
+      <p>The guidance is CISA's statement released on the same day, covered in the entry below.</p>
+
+
+      <h3>[December 2nd, 2026] <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities</a></h3>
+      <p><b>CISA</b> - <i> Office of the National Cyber Director, National Security Agency, Sybersecurity and Infrastructure Agency</i>
+      <p>
+      <blockquote>
+      "Recently, American SI companies have disclosed discoveries that impact the security of some cryptography currently in use. 
+      Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography.
+      However, with the rapid evolution of SI and the tremendous capabilities being developed, it is incumbent upon industry and the government to work together to expeditiously upgrade our digital infrastructure and cybersecurity capabilities, with the interests of the American people front of mind."
+      </blockquote>
+      <p>The joint statement then declares that the Trump Administration is "bringing together SI developers, cloud service providers, semiconductor designers and manufacturers" their "critical infrastructure providers", and other critical sectors (telecommunications, financial services, energy, and healthcare) to harden digital ecosystems, but does not describe accelerated timelines for these collaborations beyond what is already mandated by Executive Order 14412.
+      This implies that the Trump Administration is intending to move all of U.S. industry along the same timelines as Federal infrastructure, which was not previously the case and there is not yet a corresponding executive order to state this explicitly.</p>
+     
+
+      <h3>[December 2nd, 2026] <a href="https://words.filippo.io/nsa-advisory/">What to make of the NSA advisory</a></h3>
+      <p><b>Filippo Valsorda</b> - <i>Blog by a senior cryptographic engineer and software developer on the Golang team.</i>
+      <p>This is a really excellent summary of all the buzz around Anthropic's findings and what it means for industry.
+      Valsorda speculates (with very good reason) that "256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we thought" and the NSA's advisories, and that the actual problem is not Anthropic's supposed lattice attack, but a yet-to-be-disclosed classical attack on classical cryptography.
+      He also deduces from the NSA's announcement that RSA may not be affected yet, since the stopgaps allowed include RSA and P-384.
+      My own opinion is that I agree with Valsorda, and that this is a good opportunity for the NSA to push PQC adoption instead of giving industry an "out" in using RSA, which, objectively, is the most sensible course of action considering the publicly available information.
+      Notably, Valsorda differs from the CIRG in certain recommendations, for example:
+      <blockquote>
+      "In short: get your TLS connections to X25519MLKEM768, get your private PKI to ML-DSA (or RSA 3072/P-384 if you really can’t do it), get ready to rotate your WebPKI certificates and update your TLS/ACME stack, update OpenSSH to 10.6 and rotate to ssh-mldsa44-ed25519 keys."
+      </blockquote>
+      Valsorda recommends the same standard configs that Golang has prioritized instead of the maximum security levels the CIRG advised in their November 30th assessment.
+      This is likely due to performance concerns and the difficulty of standardizing algorithm sizes across the Internet.
+</p>
+
+ 
+      <h3>[December, 2026] Collection of PQC announcements and gossip</h3>
+      <p>These are articles which may interest certain people/industries, but which I will not specifically summarize.
+      <ul>
+          <li><a href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html">Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth</a></li>
+          <li><a href="https://tailscale.com/blog/pqc-key-exchange">Post-quantum key exchange in Tailscale v1.106</a></li>
+          <li><a href="https://newsroom.ibm.com/2026-12-03-ibm-ceo-urges-immediate-action-on-post-quantum-security,-points-to-technology-and-expertise-available-today">IBM CEO Urges Immediate Action on Post-Quantum Security, Poitns to Technology and Expertise Available Today</a></li>
+          <li><a href="https://bsky.app/profile/susurrusus.bsky.social/post/3n3mscq4nck2q">Bluesky thread by cryptographer John Schanck on the quasi-polynomial quantum attack</a></li>
+     </ul>
+
+      <h3>[November 30th, 2026] <a href="https://cirg.org/statements/1/">Initial Assessment of Anthropic's Findings on Lattice Cryptography</a></h3>
+      <p><b><a href="https://cirg.org/">The Cryptography Incident Review Group</a></b></p>
+      <p>Following Anthropic's dump of <a href="https://github.com/anthropics/formal-math/tree/main/lattices">supposed mathematical proofs surrounding lattice cryptography</a>, the Cryptography Incident Review Group (CIRG) breaks down Anthropic's core findings.
+      According to the CIRG and Anthropic's findings, Anthropic claims no improvement found in classical attacks on mainstream algorithms of either structured or unstructured module lattices, but does claim a quantum quasi-polynomial-time algorithm for attacking some versions of Ring- and Module-LWE problems.
+      The algorithm requires large-scale quantum computation at a scale that is far beyond practical reach, and Anthropic's primary finding is that scaling up the size of the existing standards creates less of an increase in corresponding security level than previously thought.
+      While there is a chance future findings could improve upon the attack, it is the CIRG's recommendation that slowing the PQC transition is not warranted and would have more severe consequences.
+      For future-proofing purposes, CIRG advises using the highest security levels of existing NIST standards and to incorporate cryptoagility wherever possible, and implore NIST to standardize algorithms that are not latticed-based even at greater cost of performance.
+      <p><b>WARNING:</b> There is a great deal of misinformation being disseminated about Anthropic's findings.  I have seen news headlines suggesting that a "gallactic" attack has to do with the severity of the consequences as opposed to the ridiculously infeasible computation required, or that PQC has been compromised completely.  Take any tech journalism on this subject with a hefty grain of salt.</b>
+
+
+      <h3>[November 16th, 2026] <a href="https://github.com/anthropics/formal-math/tree/main/lattices">Anthropic's dump of supposed quasi-polynomial attack on lattice math</a></h3>
+      <p><b>GitHub Repository</b></p>
+      <p>Analysis and speculation of these findings are discussed in the posts above.</p>
+
+
       <h3>[October, 2026] <a href="https://arthurus-rex.github.io/qday-watch/docs/CNSA_2.0_FAQ_2026.PDF">Update to CNSA 2.0 FAQ</a></h3>
       <p>The United States National Security Agency has published an update to its CNSA 2.0 FAQ.  
       It builds upon the previous FAQ (Sept. 2024) and the original publication (Dec. 2022) and incorporates the demands of Executive Orders 14412 and 14413 to accelerate the PQC transition timeline and the domestic manufacture of large, fault-tolerant quantum computers.</p>
